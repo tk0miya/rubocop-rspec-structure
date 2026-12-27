@@ -49,7 +49,7 @@ module RuboCop
           def load_store #: Hash[String, Float]
             return {} unless File.exist?(path)
 
-            JSON.parse(File.read(path))
+            JSON.load_file(path)
           rescue JSON::ParserError
             {}
           end
